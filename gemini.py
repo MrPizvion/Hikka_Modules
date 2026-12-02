@@ -1,5 +1,6 @@
 # meta developer: @your_username
 # scope: hikka_only
+# requires: google-generativeai
 from .. import loader, utils
 import google.generativeai as genai
 
