@@ -1,7 +1,7 @@
 # meta developer: @YourUsername
 # meta name: AnyDeckAuto
 # meta description: Автоматизация для @anydeck_bot
-# meta version: 1.2.0
+# meta version: 1.3.0
 
 import asyncio
 import re
@@ -109,7 +109,6 @@ class AnyDeckAutoMod(loader.Module):
         clicked_main = False
         for row in msg_with_btn.reply_markup.rows:
             for button in row.buttons:
-                # Проверяем, что это кнопка с callback_data, начинающимся на arena_main
                 if hasattr(button, 'data') and button.data and button.data.decode('utf-8').startswith('arena_main'):
                     await button.click()
                     clicked_main = True
@@ -144,6 +143,11 @@ class AnyDeckAutoMod(loader.Module):
             
             if not clicked_attack:
                 logger.warning("Button 'arena_attack' not found.")
+            else:
+                # Если нашли и нажали кнопку атаки, отправляем "Дек"
+                # (предполагается, что бой начинается после отправки дека)
+                await asyncio.sleep(3) 
+                await self.client.send_message(self.bot_username, "Дек")
 
     async def parse_time_to_seconds(self, text: str) -> int:
         """Парсит время вида '4ч. 37м. 59с.' в секунды"""
