@@ -6,11 +6,10 @@ import asyncio
 
 logger = logging.getLogger(__name__)
 
-# requires: aiohttp
 
 @loader.tds
 class WeatherMod(loader.Module):
-    """⚡ СУПЕР-БЫСТРЫЙ модуль погоды"""
+    """модуль погоды"""
     
     strings = {
         "name": "Weather",
